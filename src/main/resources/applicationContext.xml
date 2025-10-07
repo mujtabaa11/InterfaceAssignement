@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Define your service beans -->
+    <bean id="emailService" class="com.revature.demo.services.EmailService" />
+    <bean id="smsService" class="com.revature.demo.services.SMSService" />
+
+    <!-- Define your MessageSender bean and inject dependency using setter -->
+    <bean id="messageSender" class="com.revature.demo.client.MessageSender">
+        <!-- You can switch between emailService and smsService -->
+        <property name="messageService" ref="emailService" />
+    </bean>
+
+</beans>
